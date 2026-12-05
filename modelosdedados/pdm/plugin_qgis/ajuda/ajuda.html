@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <!-- Versão da ajuda (AAAA.MM.DD[.n]): aumentar sempre que a ajuda for alterada.
        O plugin usa a ajuda local se esta for mais recente do que a remota. -->
-  <meta name="ajuda-versao" content="2026.11.07.2" />
+  <meta name="ajuda-versao" content="2026.12.05.2" />
   <title>Ajuda - PDM: Importar para o Modelo de Dados (GeoPackage)</title>
   <style>
     body {
@@ -25,7 +25,7 @@
 
     h1 {
       font-size: 1.35rem;
-      margin: 0 0 4px 0;
+      margin: 0 0 4px;
       color: #083;
     }
 
@@ -63,50 +63,50 @@
 
     section {
       margin-bottom: 16px;
-      padding: 12px 12px;
+      padding: 12px;
       background: #fbfbfb;
       border: 1px solid #e5e5e5;
       border-radius: 6px;
     }
 
-    .kbd {
+    .kbd,
+    .kbr {
       font-family: monospace;
-      background: #eee;
       padding: 2px 6px;
       border-radius: 4px;
       font-size: 0.93rem;
     }
 
+    .kbd {
+      background: #eee;
+    }
+
     .kbr {
-      font-family: monospace;
       background: #f5e0e0;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.93rem;
+    }
+
+    .note,
+    .tip,
+    .warn {
+      padding: 8px 10px;
+      border-left: 4px solid;
+      margin: 8px 0;
+      border-radius: 0 4px 4px 0;
     }
 
     .note {
       background: #fff8d6;
-      padding: 8px 10px;
-      border-left: 4px solid #ffd54f;
-      margin: 8px 0;
-      border-radius: 0 4px 4px 0;
+      border-color: #ffd54f;
     }
 
     .tip {
       background: #e8f5e9;
-      padding: 8px 10px;
-      border-left: 4px solid #4caf50;
-      margin: 8px 0;
-      border-radius: 0 4px 4px 0;
+      border-color: #4caf50;
     }
 
     .warn {
       background: #fff3e0;
-      padding: 8px 10px;
-      border-left: 4px solid #ff9800;
-      margin: 8px 0;
-      border-radius: 0 4px 4px 0;
+      border-color: #ff9800;
     }
 
     ul,
@@ -165,26 +165,6 @@
       vertical-align: middle;
       margin-right: 2px;
     }
-
-    .tag-proc {
-      display: inline-block;
-      background: #e3f2fd;
-      color: #0d47a1;
-      border-radius: 3px;
-      padding: 1px 6px;
-      font-size: 0.82rem;
-      margin-left: 4px;
-    }
-
-    .tag-mem {
-      display: inline-block;
-      background: #e8f5e9;
-      color: #1b5e20;
-      border-radius: 3px;
-      padding: 1px 6px;
-      font-size: 0.82rem;
-      margin-left: 4px;
-    }
   </style>
 </head>
 
@@ -197,36 +177,43 @@
   <nav>
     <strong>Índice:</strong><br /><br />
     <a href="#visao-geral">- Visão Geral</a><br />
-    <a href="#toolbar">- Barra de Ferramentas</a><br />
-    <a href="#tab-config">- Configuração / Mapeamento</a><br />
-    <a href="#filtros">- Filtrar por Tipo de Geometria</a><br />
-    <a href="#config-save-load">- Guardar/Carregar Configuração</a><br />
-    <a href="#registo">- Registo</a><br />
-    <a href="#faq">- Resolução de Problemas</a><br />
+    <a href="#toolbar">- Barra de Ferramentas do Plugin</a><br />
+    <a href="#tab-config">- Separador Configuração / Mapeamento</a><br />
+    <span style="padding-left:16px;"><a href="#modelo">- 1. Modelo</a></span><br />
+    <span style="padding-left:16px;"><a href="#dados-origem">- 2. Dados de origem</a></span><br />
+    <span style="padding-left:16px;"><a href="#mapeamento-dados">- 3. Mapeamento dos dados</a></span><br />
+    <span style="padding-left:16px;"><a href="#filtros">- Filtrar por Tipo de Geometria</a></span><br />
+    <span style="padding-left:16px;"><a href="#importacao">- 4. Importação</a></span><br />
+    <a href="#registo">- Separador Registo</a><br />
+    <a href="#faq">- Resolução de Problemas (FAQ)</a><br />
   </nav>
 
-  <!-- VISÃO GERAL -->
   <section id="visao-geral">
     <h2>Visão Geral</h2>
-    <p>O plugin <strong>PDM - Importar para o Modelo de Dados</strong> destina-se a apoiar a transferência de
-      dados espaciais para um GeoPackage que respeite o modelo PDM, simplificando mapeamentos e passos comuns de
-      preparação.</p>
+    <p>O plugin <strong>PDM - Importar para o Modelo de Dados</strong> foi desenvolvido para apoiar a produção,
+      integração e validação da informação geográfica associada às plantas do PDM, de acordo com os requisitos
+      estabelecidos na respetiva Norma Técnica. Consulte <a href="https://github.com/sergiuspinheiro/modelodedados_pdm_ren/blob/main/modelosdedados/pdm/norma/README.md">a informação sobre a sua disponibilização</a>.</p>
+    <p>O plugin foi desenvolvido pela Direção-Geral do Território (DGT) para utilização no QGIS 3.44 e no QGIS 4.x,
+      com Python 3, e disponibiliza ferramentas destinadas a facilitar quer a preparação, quer a verificação dos
+      dados antes da sua integração no modelo de dados do PDM.</p>
     <p>As principais funcionalidades são:</p>
     <ol>
-      <li><strong>Importação de dados</strong> - carregar camadas de origens diversas (gpkg, PostgreSQL/PostGIS, shp, mpk, csv, (pasta).gdb) e
-        transferi-las para o GeoPackage modelo do PDM, com mapeamento de campos e valores conforme o catálogo de
-        objetos.</li>
-      <li><strong>Preparação e validação básica</strong> - operações como separação de multipart, reparação de
-        geometrias inválidas (makeValid) e verificações simples de consistência de campos.</li>
+      <li><strong>Importação de dados</strong> – carregamento de camadas de diferentes formatos e proveniências e sua
+        integração no GeoPackage modelo do PDM, através do mapeamento de campos e valores, de acordo com o Catálogo de
+        Objetos, as especificações relativas à Geometria dos Objetos e a Estrutura da Base de Dados Geográfica,
+        previstos na Parte II e nos Anexos I e II da Norma Técnica.</li>
+      <li><strong>Validação geométrica e verificação básica</strong> de consistência – verificação da conformidade dos
+        dados geográficos com os requisitos definidos, incluindo operações de separação de geometrias multipart em
+        entidades individuais, reparação de geometrias inválidas (<span class="kbd">makeValid</span>) e verificações
+        simples de consistência dos atributos e respetivos campos.</li>
+      <li><strong>Visualização cartográfica</strong> – visualização da informação geográfica de acordo com a
+        representação gráfica do Catálogo de Simbologia previsto no Anexo IV da Norma Técnica (através do projeto
+        modelo <span class="kbd">PDM_modelo.qgs</span>).</li>
     </ol>
-    <div class="note">O modelo de dados GeoPackage do PDM contém as tabelas <span class="kbd">objeto_ponto</span>, <span
-        class="kbd">objeto_linha</span> e <span class="kbd">objeto_poligono</span>, com os campos obrigatórios definidos
-      pela DGT.</div>
   </section>
 
-  <!-- TOOLBAR -->
   <section id="toolbar">
-    <h2>Barra de Ferramentas</h2>
+    <h2>Barra de Ferramentas do Plugin</h2>
     <table>
       <tr>
         <th>Ícone</th>
@@ -234,199 +221,256 @@
       </tr>
       <tr>
         <td><img src="img/mActionFileSave.svg" class="icon" alt=""> Guardar</td>
-        <td>Guarda a configuração actual de mapeamento num ficheiro <strong>.json</strong>, para reutilização.</td>
+        <td>Guarda a configuração atual de mapeamento num ficheiro <strong>.json</strong>, para posterior
+          reutilização.</td>
       </tr>
       <tr>
         <td><img src="img/mActionFileOpen.svg" class="icon" alt=""> Carregar</td>
-        <td>Carrega uma configuração de mapeamento previamente guardada em <strong>.json</strong>.</td>
+        <td>Carrega uma configuração de mapeamento previamente guardada num ficheiro <strong>.json</strong> e preenche
+          automaticamente a interface com os parâmetros nele guardados.</td>
       </tr>
       <tr>
         <td><img src="img/zip.svg" class="icon" alt=""> Modelo</td>
-        <td>Descarrega um ficheiro <strong>pdm_modelo.zip</strong> (modelo GeoPackage vazio) para o local escolhido
-          pelo utilizador.</td>
-      </tr>
-      <tr>
-        <td><img src="img/mActionRefresh.svg" class="icon" alt=""> Versão</td>
-        <td>Verifica as versões do plugin e do modelo GeoPackage, quando disponíveis.</td>
+        <td>Descarrega o ficheiro <span class="kbd">pdm_modelo.zip</span> (GeoPackage modelo vazio e projeto
+          <span class="kbd">PDM_modelo.qgs</span>) e abre uma janela para escolher onde o guardar.</td>
       </tr>
       <tr>
         <td><img src="img/mActionHelpContents.svg" class="icon" alt=""> Ajuda</td>
-        <td>Abre/fecha este painel de ajuda.</td>
+        <td>Abre/fecha o painel de ajuda.</td>
       </tr>
       <tr>
-        <td><img src="img/mActionMergeFeatureAttributes.svg" class="icon" alt=""> Mapear</td>
-        <td>Mapear Automaticamente - o plugin compara os nomes dos campos da origem com os do modelo
-        usando um rácio de similaridade</td>
-      </tr>
-      <tr>
-        <td><img src="img/mIconGeometryCollectionLayer.svg" class="icon" alt=""> Filtro geom</td>
-        <td>Filtro de tipo de geometria (p.ex. point / line / polygon).</td>
-      </tr>
-      <tr>
-        <td><img src="img/mActionOpenTable.svg" class="icon" alt=""> Tabela</td>
-        <td>Abre a tabela de atributos da camada de origem selecionada.</td>
-      </tr>
-      <tr>
-        <td><img src="img/mIconFieldText.svg" class="icon" alt=""> Valores</td>
-        <td>Mostra os valores únicos do campo de origem selecionado (útil para mapear valores).</td>
-      </tr>
-      <tr>
-        <td><img src="img/mActionAddOgrLayer.svg" class="icon" alt=""> Adicionar camada</td>
-        <td>Adicionar camada ao mapa para visualização dos dados geográficos.</td>
+        <td><img src="img/mActionRefresh.svg" class="icon" alt=""> Versão</td>
+        <td>Verifica a existência de versões mais recentes do plugin e do GeoPackage modelo. Esta verificação é
+          efetuada no repositório oficial da DGT ou, enquanto este não estiver disponível, no repositório de
+          desenvolvimento. Caso seja detetada uma nova versão, é apresentada uma janela com a descrição das alterações
+          e a respetiva ligação para transferência. Se não existir ligação à Internet, é apresentada a mensagem
+          «Não foi possível verificar se há novas versões». O resultado da verificação é sempre registado no separador
+          Registo.</td>
       </tr>
     </table>
   </section>
 
-  <!-- CONFIGURAÇÃO -->
-  <section id="tab-config">
-    <h2>Separador: Configuração / Mapeamento</h2>
+  <section id="mapeamento">
+    <span id="tab-config"></span>
+    <h2>Separador Configuração / Mapeamento</h2>
+    <p>Este separador permite converter dados de origem, provenientes de diferentes formatos e fontes de dados –
+      GeoPackage (GPKG), PostgreSQL/PostGIS, Shapefile (SHP), pacote de mapas ArcGIS (MPK), CSV e pastas Geodatabase
+      (GDB) – para o modelo de dados do PDM, em formato GeoPackage.</p>
+    <p>A conversão é realizada através do mapeamento de campos e de valores, de acordo com o Catálogo de Objetos, as
+      especificações relativas à Geometria dos Objetos e a Estrutura da Base de Dados Geográfica, definidos na Parte II
+      e nos Anexos I e II da <a href="https://github.com/sergiuspinheiro/modelodedados_pdm_ren/blob/main/modelosdedados/pdm/norma/README.md">Norma Técnica do PDM</a>.</p>
+    <p>O separador está organizado em quatro caixas, que correspondem aos passos da importação:
+      <strong>Modelo</strong>, <strong>Dados de origem</strong>, <strong>Mapeamento dos dados</strong> e
+      <strong>Importação</strong>.</p>
 
-    <h3>1. Selecionar o GeoPackage modelo</h3>
-    <p>Na caixa <strong>Modelo</strong>, clicar em <span class="kbd">Selecionar GeoPackage</span> e escolher o ficheiro <strong>.gpkg</strong>
-      que serve de destino (modelo da PDM). Se o ficheiro já estiver carregado como camada no QGIS, é detetado
-      automaticamente.</p>
+    <h3 id="modelo">1. Modelo</h3>
+    <p><strong>Selecionar GeoPackage</strong> – clique no botão e selecione o ficheiro
+      <span class="kbd">pdm_modelo_gpkg.gpkg</span>, que será o destino da importação.</p>
     <ul>
-      <li>O plugin valida se o ficheiro tem permissões de escrita.</li>
-      <li>As tabelas disponíveis (<span class="kbd">objeto_ponto</span>, <span class="kbd">objeto_linha</span>, <span
-          class="kbd">objeto_poligono</span>) são listadas automaticamente.</li>
+      <li>Ao abrir, o plugin procura no projeto QGIS um GeoPackage com as tabelas
+        <span class="kbd">objeto_ponto</span>, <span class="kbd">objeto_linha</span> e
+        <span class="kbd">objeto_poligono</span>. Se o projeto modelo <span class="kbd">PDM_modelo.qgs</span> estiver
+        aberto, o GeoPackage é detetado automaticamente.</li>
+      <li>Se não o encontrar, é apresentado um aviso e é necessário selecioná-lo com o botão
+        <span class="kbd">Selecionar GeoPackage</span>. O plugin não adiciona as tabelas ao Painel de Camadas: apenas
+        as disponibiliza na lista <strong>Tabela de destino</strong>.</li>
+      <li>O plugin verifica se o ficheiro tem permissões de escrita.</li>
     </ul>
+    <p><strong>Município</strong> – selecione o município a que respeitam os dados a importar. A lista provém da
+      tabela <span class="kbd">codigo_ine</span> do GeoPackage e o respetivo código <strong>DTCC</strong> é
+      apresentado automaticamente ao lado da lista.</p>
+    <p><strong>Planta</strong> – escolha a planta de destino para a integração dos dados geográficos, ordenamento ou
+      condicionantes, de acordo com a natureza da informação a importar.</p>
+    <p><strong>Tabela de destino</strong> – selecione a tabela do modelo adequada ao tipo de geometria a importar:
+      <span class="kbd">objeto_ponto</span>, <span class="kbd">objeto_linha</span> e
+      <span class="kbd">objeto_poligono</span>.</p>
+    <p><strong>Ver Catálogo (modelo)</strong> – mostra os códigos e designações do Catálogo de Objetos da tabela de
+      destino selecionada.</p>
 
-    <h3>2. Tabela de destino</h3>
-    <ul>
-      <li>Selecionar a tabela de destino conforme o tipo de geometria a importar.</li>
-      <li>Escolher o <strong>Município</strong>; o respetivo <strong>DTCC</strong> (código de município) é apresentado
-        ao lado e não é editável.</li>
-      <li>Escolher a <strong>Planta</strong> e a <strong>Tabela de destino</strong>.</li>
-      <li>O botão <span class="kbd">Ver Catálogo (modelo)</span> mostra os códigos e designações do catálogo,
-        atualizados em função da tabela selecionada.</li>
-    </ul>
-
-    <h3>3. Adicionar fontes de dados</h3>
-    <p>Na caixa <strong>Dados de origem</strong>, usar <span class="kbd">Adicionar Ficheiros</span>,
-      <span class="kbd">Adicionar pasta GDB</span> ou <span class="kbd">Adicionar tabelas PostgreSQL</span>.</p>
+    <h3 id="dados-origem">2. Dados de origem</h3>
+    <p>O plugin permite importar dados das seguintes fontes:</p>
     <table>
       <tr>
         <th>Formato</th>
         <th>Como carregar</th>
       </tr>
       <tr>
-        <td>.gpkg</td>
-        <td>Todas as camadas do GeoPackage são importadas de uma vez.</td>
+        <td>GeoPackage (.gpkg)</td>
+        <td>Carrega todas as camadas existentes no GeoPackage.</td>
       </tr>
       <tr>
-        <td>PostgreSQL</td>
-        <td>Ligação a base de dados PostGIS através de perfis de ligação configurados no QGIS.</td>
+        <td>PostgreSQL/PostGIS</td>
+        <td>Estabelece uma ligação à base de dados PostGIS através de perfis de ligação configurados no QGIS.</td>
       </tr>
       <tr>
-        <td>.shp</td>
-        <td>Ficheiros Shapefile individuais.</td>
+        <td>Shapefile (.shp)</td>
+        <td>Permite selecionar ficheiros Shapefile individualmente.</td>
       </tr>
       <tr>
-        <td>.mpk</td>
-        <td>Pacote de mapas ArcGIS - o plugin procura shapefiles internos via GDAL VFS.</td>
+        <td>Pacote de mapas ArcGIS (.mpk)</td>
+        <td>O plugin procura os ficheiros Shapefile existentes no interior do pacote de mapas através do GDAL VFS.
+        </td>
       </tr>
       <tr>
-        <td>.csv</td>
-        <td>Texto delimitado por vírgula, carregado como camada de texto.</td>
+        <td>CSV (.csv)</td>
+        <td>Carrega ficheiros de texto delimitado por vírgulas, como camada de texto.</td>
       </tr>
       <tr>
-        <td>Pasta .gdb</td>
-        <td>File Geodatabase (ESRI) - usar o botão <span class="kbd">Adicionar pasta GDB</span>.</td>
+        <td>Geodatabase (.gdb)</td>
+        <td>Carrega as camadas de uma pasta Geodatabase da ESRI.</td>
       </tr>
     </table>
-    <div class="note">Após carregar as fontes, a janela do plugin mantém-se em primeiro plano. As camadas carregadas
-      aparecem no grupo <strong>Tabelas Origem</strong> do painel de camadas do QGIS.</div>
-    
-    <h3>4. Mapeamento dos dados</h3>
-    <p>Existem três formas de mapear campos da origem para o modelo:</p>
-    <ol>
-      <li><strong>Mapear Automaticamente</strong> - o plugin compara os nomes dos campos da origem com os do modelo
-        usando um rácio de similaridade (por defeito 0,7). O resultado é registado no log.</li>
-      <li><strong>Adicionar linha manualmente</strong> - clicar em <span class="kbd">Adicionar Linha</span> e definir:
-        <span class="kbd">Campo do Modelo</span> -> <span class="kbd">Tabela de Origem</span> -> <span
-          class="kbd">Campo de Origem</span> -> (opcional) <span class="kbd">Código (substituição)</span>. <span class="kbr">Se o Código (substituição) for
-          preenchido, esse valor será usado na importação.</span>
+    <p>Utilize o botão correspondente à fonte pretendida:</p>
+    <ul>
+      <li><span class="kbd">Adicionar Ficheiros</span> – para selecionar ficheiros (GPKG, SHP, MPK, CSV);</li>
+      <li><span class="kbd">Adicionar pasta GDB</span> – para selecionar uma pasta Geodatabase;</li>
+      <li><span class="kbd">Adicionar tabelas PostgreSQL</span> – para selecionar tabelas de uma base de dados
+        PostgreSQL/PostGIS.</li>
+    </ul>
+    <p>Após o carregamento, as tabelas ficam disponíveis na lista por baixo dos botões.</p>
+    <p>As camadas de origem <strong>não</strong> são adicionadas automaticamente ao Painel de Camadas: para as poder
+      visualizar no mapa, utilize o botão <img src="img/mActionAddOgrLayer.svg" class="icon" alt="">
+      <em>Adicionar camada ao mapa</em> da tabela de mapeamento (ver abaixo), que as coloca no grupo
+      <strong>Tabelas Origem</strong>.</p>
+
+    <h3 id="mapeamento-dados">3. Mapeamento dos dados</h3>
+    <p>O mapeamento estabelece a correspondência entre os campos das tabelas de origem e os campos do modelo de dados
+      do PDM. Há duas formas de o fazer:</p>
+    <ul>
+      <li><strong>Adicionar Linha</strong> – cria uma linha na tabela de mapeamento, que o utilizador configura
+        manualmente: Campo do Modelo → Tabela de Origem → Campo de Origem → (opcional) Código (substituição)</li>
+      <li><img src="img/mActionMergeFeatureAttributes.svg" class="icon" alt=""> <strong>Mapear Automaticamente
+        (por semelhança dos nomes)</strong> – o plugin compara os nomes dos campos
+        de origem com os nomes dos campos do modelo, utilizando o <strong>Rácio de Similaridade</strong> (semelhança
+        textual, por defeito 0,7), indicado à direita. O resultado é registado no separador Registo.</li>
+    </ul>
+    <p>Em ambos os casos, o botão <span class="kbd">Mapear</span> da coluna <strong>Ações</strong> permite associar os
+      valores do campo de origem aos códigos de objeto do catálogo. Na janela que abre, o botão
+      <span class="kbd">Mapear Valores Automaticamente</span> faz esta correspondência por semelhança de texto.</p>
+    <div class="example"><strong>Exemplo:</strong> se o valor de origem for «Espaços Centrais» e no catálogo existir
+      «Espaço Central», com rácio 0,7 a correspondência é aceite automaticamente.</div>
+    <div class="warn"><strong>Atenção:</strong> o mapeamento automático adiciona linhas para <strong>todas</strong> as
+      tabelas de origem carregadas. Antes de importar, remova as linhas das tabelas que não pretende importar.</div>
+
+    <h3>Colunas da tabela de Mapeamento</h3>
+    <ul>
+      <li><strong>Campo do Modelo</strong> – campo da tabela do modelo que recebe os dados de origem. Por
+        predefinição, é <span class="kbd">objeto_codigo</span>.</li>
+      <li><strong>Tabela de Origem</strong> – tabela que contém os dados a importar. Tem dois botões auxiliares:
+        <ul>
+          <li><img src="img/mActionOpenTable.svg" class="icon" alt=""> <em>Abrir tabela de atributos</em> – abre a
+            tabela de atributos da camada de origem selecionada;</li>
+          <li><img src="img/mActionAddOgrLayer.svg" class="icon" alt=""> <em>Adicionar camada ao mapa</em> – adiciona
+            a camada de origem ao mapa, para visualização dos dados geográficos, no grupo
+            <strong>Tabelas Origem</strong> do Painel de Camadas.</li>
+        </ul>
       </li>
-      <li><strong>Mapeamento de valores</strong> - quando o campo de origem tem designações que correspondem a códigos
-        do catálogo, usar o botão <span class="kbd">Mapear</span> na coluna Ações para associar cada valor de origem a
-        um código de destino. O botão <span class="kbd">Mapear Valores Automaticamente</span> faz esta correspondência
-        por similaridade de texto.</li>
-    </ol>
-    <div class="example"><strong>Exemplo:</strong> se o valor de origem for "Espaços Centrais" e no catálogo existir
-      "Espaço Central", com rácio 0,7 a correspondência é aceite automaticamente.</div>
-
-    <h3>5. Opções de importação</h3>
-    <p>Na caixa <strong>Importação</strong>, escolher como tratar as geometrias inválidas:</p>
-    <ul>
-      <li><strong>Manter como está</strong> - importa as geometrias sem as alterar; as inválidas ficam assinaladas com
-        aviso no Registo.</li>
-      <li><strong>Reparar geometrias inválidas (makeValid)</strong> - aplica automaticamente a função de reparação a
-        geometrias inválidas durante a importação.</li>
-      <li><strong>Ignorar geometrias inválidas</strong> - os elementos com geometria inválida não são importados (ficam
-        registados no Registo).</li>
-    </ul>
-    <p>Opcionalmente:</p>
-    <ul>
-      <li><strong>Separar geometrias múltiplas (Multipart → Singlepart)</strong> - ao ativar esta opção, geometrias
-        multi-parte (MultiPolygon, MultiLineString, MultiPoint) são decompostas em partes simples antes da inserção, garantindo
-        conformidade com o modelo. <code class="kbr">[Não utilizar em tabelas que tenham campos chave que sejam únicos]</code></li>
+      <li><strong>Campo de Origem</strong> – campo da tabela de origem cujos dados são utilizados. O botão
+        <img src="img/mIconFieldText.svg" class="icon" alt=""> mostra os valores únicos do campo de origem selecionado (útil para mapear valores).</li>
+      <li><strong>Código (substituição)</strong> – campo opcional que define um código de objeto para todos os
+        registos da linha, substituindo, durante a importação, os valores da origem. Por exemplo, se os dados de
+        origem corresponderem a uma categoria de uso do solo identificada por uma sigla ou acrónimo, indique aqui o
+        respetivo código: todos os registos são importados com esse código em
+        <span class="kbd">objeto_codigo</span>.</li>
+      <li><strong>Sistema de Coordenadas</strong> – sistema de coordenadas dos dados de origem. Antes da importação,
+        confirme que os dados utilizam o sistema oficial ETRS89 / Portugal TM06 (EPSG:3763).</li>
+      <li><strong>Tipo de Geometria</strong> – tipo de geometria dos dados de origem, preenchido automaticamente.</li>
+      <li><strong>Mapeamento Valores (valor_origem:objeto_codigo)</strong> – correspondências entre os valores de
+        origem e os códigos do Catálogo de Objetos, definidas com o botão <span class="kbd">Mapear</span>.</li>
+      <li><strong>Ações</strong> – botão <span class="kbd">Mapear</span> de cada linha.</li>
     </ul>
 
-    <h3>6. Executar importação</h3>
-    <p>Após configurar todos os mapeamentos, clicar em <span class="kbd">Executar Importação</span>, na caixa <strong>Importação</strong>. O plugin valida
-      cada registo e insere os dados no GeoPackage de destino conforme o mapeamento.</p>
-    <div class="warn">Verificar que o GeoPackage não está aberto por outro processo antes de executar. A importação de
-      grandes volumes de dados pode demorar.</div>
-  </section>
+    <h3 id="filtros">Filtrar por tipo de geometria</h3>
+    <p><img src="img/mIconGeometryCollectionLayer.svg" class="icon" alt=""> O botão
+      <span class="kbd">Tipo de Geometria</span>, acima da tabela de mapeamento, filtra a tabela para
+      mostrar apenas as linhas de um determinado tipo de geometria (p.ex. ponto / linha / polígono). As opções são atualizadas em função das linhas
+      existentes e o estado do filtro é registado no separador Registo.</p>
 
-  <section id="filtros">
-    <h2>Filtrar por Tipo de Geometria</h2>
-    <p>A tabela de mapeamento tem uma coluna <span class="kbd">Tipo de Geometria</span> e um menu de filtro no cabeçalho que permite:</p>
+    <h3>Gerir as linhas de mapeamento</h3>
     <ul>
-      <li>Mostrar todas as linhas.</li>
-      <li>Selecionar apenas linhas com um determinado tipo de geometria (p.ex. point / line / polygon).</li>
+      <li><strong>Adicionar Linha</strong> – adiciona uma linha à tabela;</li>
+      <li><strong>Remover Linha Selecionada</strong> – elimina a linha selecionada;</li>
+      <li><strong>Limpar Linha Selecionada</strong> – limpa o conteúdo da linha, mantendo-a na tabela;</li>
+      <li><strong>Duplicar Linha Selecionada</strong> – cria uma cópia da linha selecionada;</li>
+      <li><strong>Limpar Tudo</strong> – elimina todas as linhas da tabela.</li>
     </ul>
-    <p>As opções do filtro são atualizadas dinamicamente com base nos valores presentes na tabela de mapeamento e o estado do filtro é registado no log.</p>
+    <p>Para efetuar o mapeamento dos campos, adicione uma linha manualmente ou utilize a funcionalidade de mapeamento
+      automático. Em seguida confirme as correspondências entre os campos de origem e os campos do modelo e defina o
+      mapeamento dos valores, quando aplicável.</p>
+
+    <h3 id="config-save-load">Guardar/Carregar Configuração</h3>
+    <p>A configuração do mapeamento pode ser guardada e recuperada a qualquer momento com os botões da Barra de
+      Ferramentas:</p>
+    <ul>
+      <li><strong>Guardar</strong> – guarda a configuração atual (fontes, linhas de mapeamento, município/DTCC e
+        rácio de similaridade) num ficheiro JSON.</li>
+      <li><strong>Carregar</strong> – carrega um ficheiro JSON guardado anteriormente e preenche a interface. Se a
+        versão do ficheiro não for compatível com a do plugin, é apresentado um aviso.</li>
+    </ul>
+
+    <h3 id="importacao">4. Importação</h3>
+    <p>Na caixa <strong>Importação</strong>, a interface apresenta opções para tratar geometrias inválidas e
+      multipart:</p>
+    <ul>
+      <li><strong>Manter como está</strong> – importa as geometrias sem as alterar, incluindo as inválidas. Cada
+        geometria inválida importada fica assinalada com um aviso no separador Registo.</li>
+      <li><strong>Reparar geometrias inválidas (makeValid)</strong> – tenta corrigir as geometrias inválidas com a
+        função <span class="kbd">makeValid</span> do QGIS, preservando tanto quanto possível a sua forma. Pode alterar
+        ligeiramente a geometria (por exemplo, eliminando um de dois vértices coincidentes).</li>
+      <li><strong>Ignorar geometrias inválidas</strong> – os elementos com geometria inválida não são importados.</li>
+    </ul>
+    <ul>
+      <li><strong>Separar geometrias múltiplas (Multipart → Singlepart)</strong> – quando selecionada, cria um registo
+        por cada parte da geometria de origem e mantém os mesmos atributos. Como as tabelas do modelo PDM exigem
+        geometrias multiparte, cada registo continua a usar o tipo MultiPoint, MultiLineString ou MultiPolygon, mas
+        contém uma única parte. As partes incompatíveis com a geometria da tabela de destino são ignoradas e
+        registadas no separador Registo.</li>
+    </ul>
+    <p>O resultado de cada opção é registado, elemento a elemento, no separador Registo.</p>
+    <p>Por fim, confirme que o GeoPackage de destino não está a ser utilizado por outro processo e clique em
+      <span class="kbd">Executar Importação</span>. O plugin valida cada registo e insere os dados no GeoPackage de
+      destino.</p>
+    <p>O tempo de execução depende do volume de dados e das opções escolhidas. Acompanhe as mensagens, avisos e erros
+      no separador Registo.</p>
   </section>
 
-  <section id="config-save-load">
-    <h2>Guardar/Carregar Configuração</h2>
-    <p><strong>Guardar Configuração:</strong> cria um ficheiro JSON com o mapeamento actual (inclui caminhos das fontes, mapeamentos por linha, DTCC, planta e rácio de similaridade).</p>
-    <p><strong>Carregar Configuração:</strong> importa um ficheiro JSON e tenta preencher a interface com as definições guardadas (avisa se a versão de configuração for diferente).</p>
-  </section>
-
-  <!-- REGISTO -->
   <section id="registo">
-    <h2>Separador: Registo</h2>
-    <p>O separador <strong>Registo</strong> (Log) apresenta todas as mensagens geradas pelo plugin com data e hora:</p>
+    <h2>Separador Registo</h2>
+    <p>O separador <strong>Registo</strong> (Log) apresenta todas as mensagens geradas pelo plugin, cada uma com a data
+      e a hora, designadamente as seguintes:</p>
     <ul>
-      <li>Resultados das verificações de validação (número de erros, camadas criadas).</li>
-      <li>Avisos de importação (campos não mapeados, geometrias reparadas, etc.).</li>
-      <li>Erros e exceções com detalhe técnico.</li>
+      <li>resultados das validações (número de erros, camadas criadas);</li>
+      <li>avisos de importação (campos não mapeados ou geometrias inválidas mantidas);</li>
+      <li>resultado da verificação de versões;</li>
+      <li>erros e exceções, com informação técnica para diagnóstico.</li>
     </ul>
-    <p>O botão <span class="kbd">Guardar Log</span> exporta o conteúdo para um ficheiro <strong>.txt</strong> para
-      arquivo ou reporte técnico.</p>
-    <div class="tip">As mensagens de validação incluem linhas DEBUG quando relevante (ex: contagem de elementos
-      inseridos na camada de reparação). Estas linhas podem ser ignoradas em uso normal.</div>
+    <p>Algumas mensagens são de nível <em>DEBUG</em> (por exemplo, a contagem de elementos inseridos na camada
+      corrigida). Destinam-se ao diagnóstico e podem ser ignoradas na utilização normal.</p>
+    <p>Na parte inferior do separador:</p>
+    <ul>
+      <li><strong>Guardar Log</strong> – exporta o Registo para um ficheiro de texto (<strong>.txt</strong>), para
+        arquivo ou relatório técnico;</li>
+      <li><strong>Limpar Log</strong> – limpa o conteúdo do Registo.</li>
+    </ul>
   </section>
 
-  <!-- FAQ -->
   <section id="faq">
     <h2>Resolução de Problemas (FAQ)</h2>
     <ul>
       <li><strong>Não encontro as tabelas no GeoPackage:</strong> selecione manualmente o GeoPackage com
         <span class="kbd">Selecionar GeoPackage</span>.</li>
-      <li><strong>Erro ao escrever no GeoPackage:</strong> confirme permissões e que o ficheiro não está a ser usado por outro
-        processo.</li>
-      <li><strong>Ficheiro .gdb ou .mpk não carrega:</strong> verifique a instalação e suporte do GDAL no seu sistema.</li>
-      <li><strong>Camada reparada tem menos elementos:</strong> consulte o log para mensagens <em>[DEBUG makeValid]</em>.</li>
+      <li><strong>Erro ao escrever no GeoPackage:</strong> confirme as permissões e que o ficheiro não está a ser
+        usado por outro processo.</li>
+      <li><strong>Ficheiro .gdb ou .mpk não carrega:</strong> verifique a instalação e o suporte do GDAL no seu
+        sistema.</li>
+      <li><strong>Camada reparada tem menos elementos:</strong> consulte o log para mensagens
+        <em>[DEBUG makeValid]</em>.</li>
     </ul>
   </section>
 
   <footer>
-    <div><strong>Nota:</strong> Este plugin fornece funcionalidades de importação e validações básicas para o modelo
-      PDM.</div>
-    <div style="margin-top:6px;">Plugin desenvolvido para QGIS 3.44 e 4.x · Python 3.</div>
+    <div><strong>Nota:</strong> Este plugin apoia a importação de dados para o Modelo de Dados do PDM.</div>
+    <div style="margin-top:6px;">Plugin desenvolvido pela DGT para QGIS 3.44 e 4.x · Python 3.</div>
   </footer>
 </body>
 
