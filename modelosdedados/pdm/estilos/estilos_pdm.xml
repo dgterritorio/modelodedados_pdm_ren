@@ -6480,7 +6480,42 @@
           </Option>
         </data_defined_properties>
       </layer>
-    </symbol>
+            <layer locked="0" class="FontMarker" enabled="1" id="{0b51b587-8111-441b-888b-9241c9e7a114}" pass="0">
+                          <Option type="Map">
+                            <Option type="QString" name="angle" value="0"/>
+                            <Option type="QString" name="chr" value="APPS"/>
+                            <Option type="QString" name="color" value="255,127,0,255,rgb:1,0.4980392,0,1"/>
+                            <Option type="QString" name="font" value="Arial"/>
+                            <Option type="QString" name="font_style" value="Negrito"/>
+                            <Option type="QString" name="horizontal_anchor_point" value="1"/>
+                            <Option type="QString" name="joinstyle" value="bevel"/>
+                            <Option type="QString" name="offset" value="0,0"/>
+                            <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="offset_unit" value="MM"/>
+                            <Option type="QString" name="outline_color" value="0,0,0,255,rgb:0,0,0,1"/>
+                            <Option type="QString" name="outline_width" value="0"/>
+                            <Option type="QString" name="outline_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="outline_width_unit" value="MM"/>
+                            <Option type="QString" name="size" value="3.5"/>
+                            <Option type="QString" name="size_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="size_unit" value="MM"/>
+                            <Option type="QString" name="vertical_anchor_point" value="1"/>
+                          </Option>
+                          <data_defined_properties>
+                            <Option type="Map">
+                              <Option type="QString" name="name" value=""/>
+                              <Option type="Map" name="properties">
+                                <Option type="Map" name="char">
+                                  <Option type="bool" name="active" value="true"/>
+                                  <Option type="QString" name="field" value="etiqueta"/>
+                                  <Option type="int" name="type" value="2"/>
+                                </Option>
+                              </Option>
+                              <Option type="QString" name="type" value="collection"/>
+                            </Option>
+                          </data_defined_properties>
+                        </layer>
+      </symbol>
     <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="objeto_poligono_c 171 - Zona &quot;non aedificandi&quot;" alpha="1" force_rhr="0">
       <data_defined_properties>
         <Option type="Map">
@@ -9994,7 +10029,7 @@
         </symbol>
       </layer>
     </symbol>
-    <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="objeto_poligono_c 78 - Classe de Risco de Incêndio (alta e/ou muito alta)" alpha="1" force_rhr="0">
+    <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="objeto_poligono_c 78 - Perigosidade de Incêndio Rural (alta e muito alta)" alpha="1" force_rhr="0">
       <data_defined_properties>
         <Option type="Map">
           <Option type="QString" name="name" value=""/>
@@ -10049,7 +10084,7 @@
             <Option type="QString" name="type" value="collection"/>
           </Option>
         </data_defined_properties>
-        <symbol clip_to_extent="1" frame_rate="10" type="line" is_animated="0" name="@objeto_poligono_c 78 - Classe de Risco de Incêndio (alta e/ou muito alta)@1" alpha="1" force_rhr="0">
+        <symbol clip_to_extent="1" frame_rate="10" type="line" is_animated="0" name="@objeto_poligono_c 78 - Perigosidade de Incêndio Rural (alta e muito alta)@1" alpha="1" force_rhr="0">
           <data_defined_properties>
             <Option type="Map">
               <Option type="QString" name="name" value=""/>
@@ -10122,7 +10157,7 @@
             <Option type="QString" name="type" value="collection"/>
           </Option>
         </data_defined_properties>
-        <symbol clip_to_extent="1" frame_rate="10" type="line" is_animated="0" name="@objeto_poligono_c 78 - Classe de Risco de Incêndio (alta e/ou muito alta)@2" alpha="1" force_rhr="0">
+        <symbol clip_to_extent="1" frame_rate="10" type="line" is_animated="0" name="@objeto_poligono_c 78 - Perigosidade de Incêndio Rural (alta e muito alta)@2" alpha="1" force_rhr="0">
           <data_defined_properties>
             <Option type="Map">
               <Option type="QString" name="name" value=""/>
@@ -10171,7 +10206,7 @@
         </symbol>
       </layer>
     </symbol>
-    <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="objeto_poligono_c 79 - Zona critica" alpha="1" force_rhr="0">
+    <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="objeto_poligono_c 79 - Zona crítica" alpha="1" force_rhr="0">
       <data_defined_properties>
         <Option type="Map">
           <Option type="QString" name="name" value=""/>
@@ -10241,7 +10276,7 @@
             <Option type="QString" name="type" value="collection"/>
           </Option>
         </data_defined_properties>
-        <symbol clip_to_extent="1" frame_rate="10" type="marker" is_animated="0" name="@objeto_poligono_c 79 - Zona critica@1" alpha="1" force_rhr="0">
+        <symbol clip_to_extent="1" frame_rate="10" type="marker" is_animated="0" name="@objeto_poligono_c 79 - Zona crítica@1" alpha="1" force_rhr="0">
           <data_defined_properties>
             <Option type="Map">
               <Option type="QString" name="name" value=""/>
@@ -14779,7 +14814,42 @@
           </Option>
         </data_defined_properties>
       </layer>
-    </symbol>
+            <layer locked="0" class="FontMarker" enabled="1" id="{dbab1f8a-c615-4d09-9e98-e8777cb87ffc}" pass="0">
+                          <Option type="Map">
+                            <Option type="QString" name="angle" value="0"/>
+                            <Option type="QString" name="chr" value="UE"/>
+                            <Option type="QString" name="color" value="94,94,94,255,rgb:0.3686275,0.3686275,0.3686275,1"/>
+                            <Option type="QString" name="font" value="Arial"/>
+                            <Option type="QString" name="font_style" value="Negrito"/>
+                            <Option type="QString" name="horizontal_anchor_point" value="1"/>
+                            <Option type="QString" name="joinstyle" value="bevel"/>
+                            <Option type="QString" name="offset" value="0,0"/>
+                            <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="offset_unit" value="MM"/>
+                            <Option type="QString" name="outline_color" value="0,0,0,255,rgb:0,0,0,1"/>
+                            <Option type="QString" name="outline_width" value="0"/>
+                            <Option type="QString" name="outline_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="outline_width_unit" value="MM"/>
+                            <Option type="QString" name="size" value="3.5"/>
+                            <Option type="QString" name="size_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="size_unit" value="MM"/>
+                            <Option type="QString" name="vertical_anchor_point" value="1"/>
+                          </Option>
+                          <data_defined_properties>
+                            <Option type="Map">
+                              <Option type="QString" name="name" value=""/>
+                              <Option type="Map" name="properties">
+                                <Option type="Map" name="char">
+                                  <Option type="bool" name="active" value="true"/>
+                                  <Option type="QString" name="field" value="etiqueta"/>
+                                  <Option type="int" name="type" value="2"/>
+                                </Option>
+                              </Option>
+                              <Option type="QString" name="type" value="collection"/>
+                            </Option>
+                          </data_defined_properties>
+                        </layer>
+      </symbol>
     <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="objeto_poligono_o 139 - Zona Sensível ao Ruído" alpha="1" force_rhr="0">
       <data_defined_properties>
         <Option type="Map">

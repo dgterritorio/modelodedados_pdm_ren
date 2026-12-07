@@ -32,8 +32,8 @@
       <category uuid="{2a8f939a-1a8f-4720-b45c-7013fbaeee59}" symbol="27" type="string" label="74 - Povoamento de Azevinho" value="74" render="true"/>
       <category uuid="{fbb8fbef-8888-4078-b6fb-e52c3f55c1ee}" symbol="28" type="string" label="75 - Regime Florestal Total" value="75" render="true"/>
       <category uuid="{af654e8f-384d-419a-a81c-43476231641e}" symbol="29" type="string" label="76 - Regime Florestal Parcial" value="76" render="true"/>
-      <category uuid="{d6fe4d80-7a86-47f5-b0d2-e5ab45caf4e8}" symbol="30" type="string" label="78 - Classe de Risco de Incêndio (alta e/ou muito alta)" value="78" render="true"/>
-      <category uuid="{e6c13775-b10e-4183-a561-212c227428ec}" symbol="31" type="string" label="79 - Zona critica" value="79" render="true"/>
+      <category uuid="{d6fe4d80-7a86-47f5-b0d2-e5ab45caf4e8}" symbol="30" type="string" label="78 - Perigosidade de Incêndio Rural (alta e muito alta)" value="78" render="true"/>
+      <category uuid="{e6c13775-b10e-4183-a561-212c227428ec}" symbol="31" type="string" label="79 - Zona crítica" value="79" render="true"/>
       <category uuid="{03fe9044-c4ee-4364-8bcc-2982d615ecc0}" symbol="32" type="string" label="80 - Redes de Faixas de Gestão de Combustível (rede primária e/ou secundária)" value="80" render="true"/>
       <category uuid="{fa6a1146-7940-4f72-a90a-4c272d3b2d19}" symbol="33" type="string" label="81 - Árvore ou Arvoredo de Interesse Público" value="81" render="true"/>
       <category uuid="{8d70d121-7cfa-4a06-9e10-51be7a0b57bb}" symbol="34" type="string" label="82 - Área Excluída da Reserva Ecológica Nacional" value="82" render="true"/>
@@ -10530,6 +10530,41 @@
             </Option>
           </data_defined_properties>
         </layer>
+              <layer locked="0" class="FontMarker" enabled="1" id="{0b51b587-8111-441b-888b-9241c9e7a114}" pass="0">
+                          <Option type="Map">
+                            <Option type="QString" name="angle" value="0"/>
+                            <Option type="QString" name="chr" value="APPS"/>
+                            <Option type="QString" name="color" value="255,127,0,255,rgb:1,0.4980392,0,1"/>
+                            <Option type="QString" name="font" value="Arial"/>
+                            <Option type="QString" name="font_style" value="Negrito"/>
+                            <Option type="QString" name="horizontal_anchor_point" value="1"/>
+                            <Option type="QString" name="joinstyle" value="bevel"/>
+                            <Option type="QString" name="offset" value="0,0"/>
+                            <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="offset_unit" value="MM"/>
+                            <Option type="QString" name="outline_color" value="0,0,0,255,rgb:0,0,0,1"/>
+                            <Option type="QString" name="outline_width" value="0"/>
+                            <Option type="QString" name="outline_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="outline_width_unit" value="MM"/>
+                            <Option type="QString" name="size" value="3.5"/>
+                            <Option type="QString" name="size_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="size_unit" value="MM"/>
+                            <Option type="QString" name="vertical_anchor_point" value="1"/>
+                          </Option>
+                          <data_defined_properties>
+                            <Option type="Map">
+                              <Option type="QString" name="name" value=""/>
+                              <Option type="Map" name="properties">
+                                <Option type="Map" name="char">
+                                  <Option type="bool" name="active" value="true"/>
+                                  <Option type="QString" name="field" value="etiqueta"/>
+                                  <Option type="int" name="type" value="2"/>
+                                </Option>
+                              </Option>
+                              <Option type="QString" name="type" value="collection"/>
+                            </Option>
+                          </data_defined_properties>
+                        </layer>
       </symbol>
       <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="96" alpha="1" force_rhr="0">
         <data_defined_properties>

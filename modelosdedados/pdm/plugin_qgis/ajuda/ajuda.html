@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <!-- Versão da ajuda (AAAA.MM.DD[.n]): aumentar sempre que a ajuda for alterada.
        O plugin usa a ajuda local se esta for mais recente do que a remota. -->
-  <meta name="ajuda-versao" content="2026.12.05.2" />
+  <meta name="ajuda-versao" content="2026.12.07" />
   <title>Ajuda - PDM: Importar para o Modelo de Dados (GeoPackage)</title>
   <style>
     body {
@@ -192,7 +192,7 @@
     <h2>Visão Geral</h2>
     <p>O plugin <strong>PDM - Importar para o Modelo de Dados</strong> foi desenvolvido para apoiar a produção,
       integração e validação da informação geográfica associada às plantas do PDM, de acordo com os requisitos
-      estabelecidos na respetiva Norma Técnica. Consulte <a href="https://github.com/sergiuspinheiro/modelodedados_pdm_ren/blob/main/modelosdedados/pdm/norma/README.md">a informação sobre a sua disponibilização</a>.</p>
+      estabelecidos na respetiva Norma Técnica disponível <a href="../../norma/README.md">aqui</a>.</p>
     <p>O plugin foi desenvolvido pela Direção-Geral do Território (DGT) para utilização no QGIS 3.44 e no QGIS 4.x,
       com Python 3, e disponibiliza ferramentas destinadas a facilitar quer a preparação, quer a verificação dos
       dados antes da sua integração no modelo de dados do PDM.</p>
@@ -202,10 +202,10 @@
         integração no GeoPackage modelo do PDM, através do mapeamento de campos e valores, de acordo com o Catálogo de
         Objetos, as especificações relativas à Geometria dos Objetos e a Estrutura da Base de Dados Geográfica,
         previstos na Parte II e nos Anexos I e II da Norma Técnica.</li>
-      <li><strong>Validação geométrica e verificação básica</strong> de consistência – verificação da conformidade dos
+      <li><strong>Validação geométrica e verificação básica de consistência</strong> – verificação da conformidade dos
         dados geográficos com os requisitos definidos, incluindo operações de separação de geometrias multipart em
-        entidades individuais, reparação de geometrias inválidas (<span class="kbd">makeValid</span>) e verificações
-        simples de consistência dos atributos e respetivos campos.</li>
+        entidades individuais singlepart, reparação de geometrias inválidas (<span class="kbd">(makeValid)</span>) e
+        verificações simples de consistência dos atributos e respetivos campos.</li>
       <li><strong>Visualização cartográfica</strong> – visualização da informação geográfica de acordo com a
         representação gráfica do Catálogo de Simbologia previsto no Anexo IV da Norma Técnica (através do projeto
         modelo <span class="kbd">PDM_modelo.qgs</span>).</li>

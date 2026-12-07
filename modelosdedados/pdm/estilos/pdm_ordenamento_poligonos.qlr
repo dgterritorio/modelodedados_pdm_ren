@@ -5040,7 +5040,42 @@
                 </Option>
               </data_defined_properties>
             </layer>
-          </symbol>
+                  <layer locked="0" class="FontMarker" enabled="1" id="{dbab1f8a-c615-4d09-9e98-e8777cb87ffc}" pass="0">
+                          <Option type="Map">
+                            <Option type="QString" name="angle" value="0"/>
+                            <Option type="QString" name="chr" value="UE"/>
+                            <Option type="QString" name="color" value="94,94,94,255,rgb:0.3686275,0.3686275,0.3686275,1"/>
+                            <Option type="QString" name="font" value="Arial"/>
+                            <Option type="QString" name="font_style" value="Negrito"/>
+                            <Option type="QString" name="horizontal_anchor_point" value="1"/>
+                            <Option type="QString" name="joinstyle" value="bevel"/>
+                            <Option type="QString" name="offset" value="0,0"/>
+                            <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="offset_unit" value="MM"/>
+                            <Option type="QString" name="outline_color" value="0,0,0,255,rgb:0,0,0,1"/>
+                            <Option type="QString" name="outline_width" value="0"/>
+                            <Option type="QString" name="outline_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="outline_width_unit" value="MM"/>
+                            <Option type="QString" name="size" value="3.5"/>
+                            <Option type="QString" name="size_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                            <Option type="QString" name="size_unit" value="MM"/>
+                            <Option type="QString" name="vertical_anchor_point" value="1"/>
+                          </Option>
+                          <data_defined_properties>
+                            <Option type="Map">
+                              <Option type="QString" name="name" value=""/>
+                              <Option type="Map" name="properties">
+                                <Option type="Map" name="char">
+                                  <Option type="bool" name="active" value="true"/>
+                                  <Option type="QString" name="field" value="etiqueta"/>
+                                  <Option type="int" name="type" value="2"/>
+                                </Option>
+                              </Option>
+                              <Option type="QString" name="type" value="collection"/>
+                            </Option>
+                          </data_defined_properties>
+                        </layer>
+      </symbol>
           <symbol clip_to_extent="1" frame_rate="10" type="fill" is_animated="0" name="41" alpha="1" force_rhr="0">
             <data_defined_properties>
               <Option type="Map">
