@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="pt-PT">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Versão da ajuda (AAAA.MM.DD[.n]): aumentar sempre que a ajuda for alterada.
+       O plugin usa a ajuda local se esta for mais recente do que a remota. -->
+  <meta name="ajuda-versao" content="2026.11.24.1" />
+  <title>Ajuda - REN: Importar para o Modelo de Dados (GeoPackage)</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: #222;
+      padding: 18px;
+      max-width: 860px;
+    }
+
+    header {
+      border-bottom: 2px solid #0b5;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 4px 0;
+      color: #083;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin: 18px 0 6px;
+      color: #0b5;
+      border-left: 4px solid #0b5;
+      padding-left: 8px;
+    }
+
+    h3 {
+      font-size: 0.97rem;
+      margin: 12px 0 4px;
+      color: #333;
+    }
+
+    nav {
+      margin: 8px 0 18px;
+      background: #f0f8f0;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #036;
+      margin-right: 14px;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 16px;
+      padding: 12px 12px;
+      background: #fbfbfb;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+
+    .kbd {
+      font-family: monospace;
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.93rem;
+    }
+
+    .kbr {
+      font-family: monospace;
+      background: #f5e0e0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.93rem;
+    }
+
+    .note {
+      background: #fff8d6;
+      padding: 8px 10px;
+      border-left: 4px solid #ffd54f;
+      margin: 8px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .tip {
+      background: #e8f5e9;
+      padding: 8px 10px;
+      border-left: 4px solid #4caf50;
+      margin: 8px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .warn {
+      background: #fff3e0;
+      padding: 8px 10px;
+      border-left: 4px solid #ff9800;
+      margin: 8px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    ul,
+    ol {
+      margin: 6px 0 6px 20px;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    .example {
+      font-size: 0.93rem;
+      padding: 8px 10px;
+      background: #f4f8ff;
+      border: 1px dashed #b0cfe8;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.9rem;
+      margin: 8px 0;
+    }
+
+    th {
+      background: #0b5;
+      color: #fff;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    td {
+      border: 1px solid #ddd;
+      padding: 4px 8px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f7f7f7;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .tag-proc {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #0d47a1;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 0.82rem;
+      margin-left: 4px;
+    }
+
+    .caixa {
+      background: #eeeeee;
+      border: 1px solid #d6d6d6;
+      padding: 8px 10px;
+      margin: 8px 0;
+    }
+
+    .figura {
+      margin: 8px 0;
+      text-align: center;
+    }
+
+    /* o atributo width="480" serve o painel de ajuda do QGIS; nos browsers a imagem ocupa a largura disponível */
+    .figura img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #ccc;
+    }
+
+    .tag-mem {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 0.82rem;
+      margin-left: 4px;
+    }
+
+    .validation-heading {
+      color: #222;
+      border: 0;
+      padding: 0;
+      margin: 16px 0 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>REN - Importar para o Modelo de Dados (GeoPackage)</h1>
+    <div style="color:#555; font-size:0.93rem;">Plugin QGIS · Ajuda e referência de funcionalidades</div>
+  </header>
+
+  <nav>
+    <strong>Índice:</strong><br /><br />
+    <a href="#visao-geral">- Visão Geral</a><br />
+    <a href="#toolbar">- Barra de Ferramentas do Plugin</a><br />
+    <a href="#tab-config">- Separador Configuração/Mapeamento</a><br />
+    <a href="#modelo">&nbsp;&nbsp;&nbsp;- Modelo</a><br />
+    <a href="#origem">&nbsp;&nbsp;&nbsp;- Dados de origem</a><br />
+    <a href="#mapeamento">&nbsp;&nbsp;&nbsp;- Mapeamento dos dados</a><br />
+    <a href="#importacao">&nbsp;&nbsp;&nbsp;- Importação</a><br />
+    <a href="#tab-validacao">- Separador Validação</a><br />
+    <a href="#geom">&nbsp;&nbsp;&nbsp;- Geometria (GEOS - QGIS)</a><br />
+    <a href="#representacao">&nbsp;&nbsp;&nbsp;- Representação</a><br />
+    <a href="#classificacao">&nbsp;&nbsp;&nbsp;- Classificação</a><br />
+    <a href="#registo">- Separador Registo</a><br />
+    <a href="#faq">- Resolução de Problemas (FAQ)</a><br />
+  </nav>
+
+  <!-- VISÃO GERAL -->
+  <section id="visao-geral">
+    <h2>Visão Geral</h2>
+    <p>O plugin <strong>REN - Importar para o Modelo de Dados</strong> foi desenvolvido para apoiar a produção,
+      integração e validação da informação geográfica associada à carta de delimitação da
+      <strong>Reserva Ecológica Nacional (REN)</strong>, de acordo com os requisitos estabelecidos na respetiva
+      Norma Técnica, disponível
+      <a href="https://cnt.dgterritorio.gov.pt/sites/default/files/Norma_Tecnica_Producao_reproducao_Cartas_REN.pdf">aqui</a>.</p>
+    <p>O plugin foi desenvolvido pela Direção-Geral do Território (DGT) para utilização no QGIS 3.44 e no QGIS 4.x, com Python 3, e
+      disponibiliza ferramentas destinadas a facilitar quer a preparação, quer a verificação dos dados antes da sua
+      integração no modelo de dados da REN.</p>
+    <p>As principais funcionalidades são:</p>
+    <ul>
+      <li><strong>Importação de dados</strong> – carregamento de camadas provenientes de diferentes formatos e fontes
+        de dados e a sua integração no GeoPackage modelo da REN, através do mapeamento de campos e valores, de acordo
+        com o Catálogo de Objetos, a Geometria dos Objetos e a Estrutura da Base de Dados Geográfica, previstos na
+        Parte II e nos Anexos I e II da Norma Técnica.</li>
+      <li><strong>Validação geométrica e temática</strong> – verificação da conformidade dos dados com os requisitos
+        definidos no Anexo III da Norma Técnica (Boas práticas na digitalização e classificação dos objetos),
+        identificando erros de geometria, sobreposições entre linhas e polígonos, nós pendentes, polígonos fora do
+        limite do município, valores em falta ou inválidos e classificações incorretas.</li>
+      <li><strong>Visualização cartográfica</strong> – visualização da informação geográfica de acordo com a
+        representação gráfica do Catálogo de Simbologia previsto no Anexo IV da Norma Técnica (através do projeto
+        modelo <span class="kbd">REN_modelo.qgs</span>).</li>
+    </ul>
+  </section>
+
+  <!-- TOOLBAR -->
+  <section id="toolbar">
+    <h2>Barra de Ferramentas do Plugin</h2>
+    <p>A Barra de Ferramentas localiza-se na parte superior esquerda da janela do plugin.</p>
+    <table>
+      <tr>
+        <th>Ícone</th>
+        <th>Função</th>
+      </tr>
+      <tr>
+        <td><img src="img/mActionFileSave.svg" class="icon" alt=""> Guardar</td>
+        <td>Guarda a configuração atual do mapeamento num ficheiro <strong>.json</strong>, para posterior
+          reutilização.</td>
+      </tr>
+      <tr>
+        <td><img src="img/mActionFileOpen.svg" class="icon" alt=""> Carregar</td>
+        <td>Carrega uma configuração de mapeamento previamente guardada num ficheiro <strong>.json</strong> e preenche
+          automaticamente a interface com os parâmetros nele guardados.</td>
+      </tr>
+      <tr>
+        <td><img src="img/zip.svg" class="icon" alt=""> Modelo</td>
+        <td>Descarrega o ficheiro <strong>ren_modelo.zip</strong> (GeoPackage modelo vazio e projeto
+          <span class="kbd">REN_modelo.qgs</span>) e abre uma janela para escolher onde o guardar.</td>
+      </tr>
+      <tr>
+        <td><img src="img/mActionHelpContents.svg" class="icon" alt=""> Ajuda</td>
+        <td>Abre/fecha o painel de ajuda.</td>
+      </tr>
+      <tr>
+        <td><img src="img/mActionRefresh.svg" class="icon" alt=""> Versão</td>
+        <td>Verifica a existência de versões mais recentes do plugin e do GeoPackage modelo. Esta verificação é
+          efetuada no repositório oficial da DGT ou, enquanto este não estiver disponível, no repositório de
+          desenvolvimento. Caso seja detetada uma nova versão, é apresentada uma janela com a descrição das alterações
+          e a respetiva ligação para transferência. Se não existir ligação à Internet, é apresentada a mensagem
+          «Não foi possível verificar se há novas versões». O resultado da verificação é sempre registado no separador
+          Registo.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- CONFIGURAÇÃO -->
+  <section id="tab-config">
+    <h2>Separador Configuração/Mapeamento</h2>
+    <div class="caixa">Este separador permite converter dados de origem, provenientes de diferentes formatos e fontes
+      de dados – GeoPackage (GPKG), PostgreSQL/PostGIS, Shapefile (SHP), pacote de mapas ArcGIS (MPK), CSV e pastas
+      Geodatabase (GDB) – para o modelo de dados da REN, em formato GeoPackage.<br /><br />
+      A conversão é realizada através do mapeamento de campos e de valores, de acordo com o Catálogo de Objetos, a
+      Geometria dos Objetos e a Estrutura da Base de Dados Geográfica, definidos na Parte II e nos Anexos I e II da
+      <a href="https://cnt.dgterritorio.gov.pt/sites/default/files/Norma_Tecnica_Producao_reproducao_Cartas_REN.pdf">Norma
+        Técnica da REN</a>.</div>
+    <p>O separador está organizado em quatro caixas, que correspondem aos passos da importação:
+      <strong>Modelo</strong>, <strong>Dados de origem</strong>, <strong>Mapeamento dos dados</strong> e
+      <strong>Importação</strong>.</p>
+
+    <h3 id="modelo">1. Modelo</h3>
+    <p><strong>Selecionar GeoPackage</strong> – clique no botão e selecione o ficheiro
+      <span class="kbd">ren_modelo_gpkg.gpkg</span>, que será o destino da importação.</p>
+    <ul>
+      <li>Ao abrir, o plugin procura no projeto QGIS um GeoPackage com as tabelas <span class="kbd">tip_p</span>,
+        <span class="kbd">tip_l</span> e <span class="kbd">excl_p</span>. Se o projeto modelo
+        <span class="kbd">REN_modelo.qgs</span> estiver aberto, o GeoPackage é detetado automaticamente.</li>
+      <li>Se não o encontrar, é apresentado um aviso e é necessário selecioná-lo com o botão
+        <span class="kbd">Selecionar GeoPackage</span>. O plugin não adiciona as tabelas ao Painel de Camadas:
+        apenas as disponibiliza na lista <span class="kbd">Tabela de destino</span>.</li>
+      <li>O plugin verifica se o ficheiro tem permissões de escrita e se contém as tabelas
+        <span class="kbd">tip_p</span>, <span class="kbd">tip_l</span> e <span class="kbd">excl_p</span>.</li>
+    </ul>
+    <p><strong>Município</strong> – selecione o município a que respeitam os dados a importar. A lista provém da tabela
+      <span class="kbd">codigo_ine</span> do GeoPackage e o respetivo código <strong>DTCC</strong> é apresentado
+      automaticamente ao lado da lista.</p>
+    <p><strong>Tabela de destino</strong> – selecione a tabela do modelo adequada ao tipo de geometria dos dados a
+      importar: <span class="kbd">tip_p</span> (tipologias, polígonos), <span class="kbd">tip_l</span> (leitos dos
+      cursos de água, linhas) ou <span class="kbd">excl_p</span> (exclusões, polígonos).</p>
+    <p><strong>Ver Catálogo (modelo)</strong> – mostra os códigos e as designações do Catálogo de Objetos da tabela de
+      destino selecionada.</p>
+
+    <h3 id="origem">2. Dados de origem</h3>
+    <p>O plugin permite importar dados das seguintes fontes:</p>
+    <table>
+      <tr>
+        <th>Fonte</th>
+        <th>Como carregar</th>
+      </tr>
+      <tr>
+        <td>GeoPackage (.gpkg)</td>
+        <td>Carrega todas as camadas existentes no GeoPackage.</td>
+      </tr>
+      <tr>
+        <td>PostgreSQL/PostGIS</td>
+        <td>Estabelece uma ligação à base de dados através das ligações configuradas no QGIS.</td>
+      </tr>
+      <tr>
+        <td>Shapefile (.shp)</td>
+        <td>Permite selecionar ficheiros Shapefile individualmente.</td>
+      </tr>
+      <tr>
+        <td>Pacote de mapas ArcGIS (.mpk)</td>
+        <td>O plugin procura os Shapefiles existentes no interior do pacote de mapas através do GDAL VFS.</td>
+      </tr>
+      <tr>
+        <td>CSV (.csv)</td>
+        <td>Carrega ficheiros de texto delimitado por vírgulas como camada de texto.</td>
+      </tr>
+      <tr>
+        <td>Geodatabase (.gdb)</td>
+        <td>Carrega as camadas de uma pasta Geodatabase da ESRI.</td>
+      </tr>
+    </table>
+    <p>Utilize o botão correspondente à fonte pretendida:</p>
+    <ul>
+      <li><span class="kbd">Adicionar Ficheiros</span> – para selecionar ficheiros (GPKG, SHP, MPK, CSV);</li>
+      <li><span class="kbd">Adicionar pasta GDB</span> – para selecionar uma pasta Geodatabase;</li>
+      <li><span class="kbd">Adicionar tabelas PostgreSQL</span> – para selecionar tabelas de uma base de dados
+        PostgreSQL/PostGIS.</li>
+    </ul>
+    <p>Após o carregamento, as tabelas ficam disponíveis na lista por baixo dos botões. As camadas de origem
+      <strong>não</strong> são adicionadas automaticamente ao Painel de Camadas: para as ver no mapa, utilize o botão
+      <img src="img/mActionAddOgrLayer.svg" class="icon" alt=""> <em>Adicionar camada ao mapa</em> da tabela de
+      mapeamento (ver abaixo), que as coloca no grupo <strong>Tabelas Origem</strong>.</p>
+
+    <h3 id="mapeamento">3. Mapeamento dos dados</h3>
+    <div class="caixa">
+      <p>O mapeamento estabelece a correspondência entre os campos das tabelas de origem e os campos do modelo de
+        dados da REN. Há duas formas de o fazer:</p>
+      <ul>
+        <li><strong>Adicionar Linha</strong> – cria uma linha na tabela de mapeamento, que o utilizador configura
+          manualmente: <span class="kbd">Campo do Modelo</span> → <span class="kbd">Tabela de Origem</span> →
+          <span class="kbd">Campo de Origem</span> → (opcional) <span class="kbd">Cod. Obje. (substituição)</span>.</li>
+        <li><strong>Mapear Automaticamente (por semelhança dos nomes)</strong> – o plugin compara os nomes dos campos
+          de origem com os nomes dos campos do modelo, utilizando o <strong>Rácio de Similaridade</strong> (semelhança
+          textual, por defeito 0,7), indicado à direita. O resultado é registado no separador Registo.</li>
+      </ul>
+      <p>Em ambos os casos, o botão <span class="kbd">Mapear</span> da coluna <em>Ações</em> permite associar os
+        valores do campo de origem aos códigos de objeto do catálogo. Na janela que abre, o botão
+        <span class="kbd">Mapear Valores Automaticamente</span> faz esta correspondência por semelhança de texto.</p>
+      <div class="example"><strong>Exemplo:</strong> se o valor de origem for "Espaços Centrais" e no catálogo existir
+        a designação "Espaço Central", com o rácio 0,7 a correspondência é aceite automaticamente.</div>
+      <div class="warn"><strong>Atenção:</strong> o mapeamento automático adiciona linhas para <strong>todas</strong>
+        as tabelas de origem carregadas. Antes de importar, remova as linhas das tabelas que não pretende importar.
+        Por exemplo, se adicionou uma pasta GDB com as tabelas tip_p, tip_l e excl_p mas só pretende importar tip_p,
+        remova as linhas de tip_l e excl_p.</div>
+
+      <h3>Colunas da tabela de mapeamento</h3>
+      <ul>
+        <li><strong>Campo do Modelo</strong> – campo da tabela do modelo que recebe os dados de origem. Por
+          predefinição, é <span class="kbd">objeto_codigo</span>.</li>
+        <li><strong>Tabela de Origem</strong> – tabela que contém os dados a importar. Tem dois botões auxiliares:
+          <ul>
+            <li><img src="img/mActionOpenTable.svg" class="icon" alt=""> <em>Abrir tabela de atributos</em> – abre a
+              tabela de atributos da camada de origem;</li>
+            <li><img src="img/mActionAddOgrLayer.svg" class="icon" alt=""> <em>Adicionar camada ao mapa</em> – adiciona
+              a camada de origem ao grupo <strong>Tabelas Origem</strong> do Painel de Camadas.</li>
+          </ul>
+        </li>
+        <li><strong>Campo de Origem</strong> – campo da tabela de origem cujos dados são utilizados. O botão
+          <img src="img/mIconFieldText.svg" class="icon" alt=""> mostra os valores únicos desse campo.</li>
+        <li><strong>Cod. Obje. (substituição)</strong> – campo opcional que define um código de objeto para todos os
+          registos da linha, substituindo, durante a importação, os valores da origem. Por exemplo, se os dados de
+          origem corresponderem a uma única tipologia identificada por um acrónimo, indique aqui o respetivo código: todos
+          os registos são importados com esse código em <span class="kbd">objeto_codigo</span>.</li>
+        <li><strong>Sistema de Coordenadas</strong> – sistema de coordenadas dos dados de origem. Antes da importação,
+          confirme que os dados utilizam o sistema oficial ETRS89 / Portugal TM06 (EPSG:3763).</li>
+        <li><strong>Tipo de Geometria</strong> – tipo de geometria dos dados de origem, preenchido automaticamente.</li>
+        <li><strong>Mapeamento Valores (valor_origem:objeto_codigo)</strong> – correspondências entre os valores de
+          origem e os códigos do Catálogo de Objetos, definidas com o botão <span class="kbd">Mapear</span>.</li>
+        <li><strong>Ações</strong> – botão <span class="kbd">Mapear</span> de cada linha.</li>
+      </ul>
+
+      <h3 id="filtros">Filtrar por tipo de geometria</h3>
+      <p>O botão <span class="kbd">Tipo de Geometria</span>, acima da tabela de mapeamento, filtra a tabela para
+        mostrar apenas as linhas de um tipo de geometria (linha, polígono ou multipolígono). As opções são atualizadas
+        em função das linhas existentes e o estado do filtro é registado no separador Registo.</p>
+
+      <h3>Gerir as linhas de mapeamento</h3>
+      <ul>
+        <li><span class="kbd">Adicionar Linha</span> – adiciona uma linha à tabela;</li>
+        <li><span class="kbd">Remover Linha Selecionada</span> – elimina a linha selecionada;</li>
+        <li><span class="kbd">Limpar Linha Selecionada</span> – limpa o conteúdo da linha, mantendo-a na tabela;</li>
+        <li><span class="kbd">Duplicar Linha Selecionada</span> – cria uma cópia da linha selecionada;</li>
+        <li><span class="kbd">Limpar Tudo</span> – elimina todas as linhas da tabela.</li>
+      </ul>
+    </div>
+
+    <p>Para efetuar o mapeamento dos campos, adicione uma linha manualmente ou utilize a funcionalidade de mapeamento
+    automático. Em seguida confirme as correspondências entre os campos de origem e os campos do modelo e defina o
+    mapeamento dos valores, quando aplicável.</p>
+
+    <h3 id="config-save-load" class="validation-heading">Guardar/Carregar Configuração</h3>
+    <p>A configuração do mapeamento pode ser guardada e recuperada a qualquer momento com os botões da Barra de
+      Ferramentas:</p>
+    <ul>
+      <li><strong>Guardar</strong> – guarda a configuração atual (fontes, linhas de mapeamento, município/DTCC e
+        rácio de similaridade) num ficheiro JSON.</li>
+      <li><strong>Carregar</strong> – carrega um ficheiro JSON guardado anteriormente e preenche a interface. Se a
+        versão do ficheiro não for compatível com a do plugin, é apresentado um aviso.</li>
+    </ul>
+
+    <h3 id="importacao">4. Importação</h3>
+    <p>Antes de importar, escolha as <strong>Opções de importação</strong> para as geometrias:</p>
+    <ul>
+      <li><strong>Manter como está</strong> – importa as geometrias sem as alterar, incluindo as inválidas. Cada
+        geometria inválida importada fica assinalada com um aviso no separador Registo.</li>
+      <li><strong>Reparar geometrias inválidas (makeValid)</strong> – tenta corrigir as geometrias inválidas com a
+        função makeValid do QGIS, preservando tanto quanto possível a sua forma. Pode alterar ligeiramente a geometria
+        (por exemplo, eliminando um de dois vértices coincidentes).</li>
+      <li><strong>Ignorar geometrias inválidas</strong> – os elementos com geometria inválida não são importados.</li>
+      <li><strong>Separar geometrias múltiplas (Multipart → Singlepart)</strong> – decompõe as geometrias constituídas
+        por várias partes (MultiPolygon, MultiLineString) em geometrias individuais (Singlepart), com os mesmos atributos.
+        Esta opção fica desativada quando a tabela de destino é <span class="kbd">excl_p</span>, porque o campo
+        <span class="kbd">exclusao</span> tem de ser único.</li>
+    </ul>
+    <p>O resultado de cada opção é registado, elemento a elemento, no separador Registo.</p>
+    <p>Por fim, confirme que o GeoPackage de destino não está a ser utilizado por outro processo e clique em
+      <span class="kbd">Executar Importação</span>. O plugin valida cada registo e insere os dados no GeoPackage de
+      destino.</p>
+    <div class="warn">O tempo de execução depende do volume de dados e das opções escolhidas. Acompanhe as mensagens,
+      avisos e erros no separador Registo.</div>
+  </section>
+
+  <!-- VALIDAÇÃO -->
+  <section id="tab-validacao">
+    <h2>Separador Validação</h2>
+    <div class="caixa">Este separador reúne as ferramentas de validação e correção da carta de delimitação da REN,
+      para verificar a sua conformidade com as Boas práticas na digitalização e classificação dos objetos, previstas no
+      Anexo III da
+      <a href="https://cnt.dgterritorio.gov.pt/sites/default/files/Norma_Tecnica_Producao_reproducao_Cartas_REN.pdf">Norma
+        Técnica da REN</a>.</div>
+    <p>As ferramentas estão organizadas em três grupos:</p>
+    <ul>
+      <li><a href="#geom">Geometria (GEOS - QGIS)</a> – erros geométricos intrínsecos aos objetos;</li>
+      <li><a href="#representacao">Representação</a> – relações entre objetos e com os limites administrativos;</li>
+      <li><a href="#classificacao">Classificação</a> – preenchimento dos campos obrigatórios e conformidade com o
+        Catálogo de Objetos.</li>
+    </ul>
+    <p>Cada grupo tem ferramentas com parâmetros pré-definidos (botões <img src="img/mActionPlay.svg" class="icon"
+        alt="">) e atalhos <strong>Via Processing</strong>, que abrem o algoritmo original do QGIS para o utilizador
+      configurar. As ferramentas podem ser usadas em sequência: a camada resultante de uma operação pode ser a camada a
+      validar da seguinte.</p>
+    <p>Os resultados aparecem no painel <strong>Resultados da validação</strong>, no fundo do separador, e as camadas
+      de resultado são criadas no grupo <strong>Tabelas Origem</strong> do Painel de Camadas, sem alterar os dados
+      originais.</p>
+    <div class="note">Estas ferramentas requerem conhecimentos de Sistemas de Informação Geográfica (SIG) e de
+      geoprocessamento, para interpretar corretamente os resultados e garantir a integridade dos dados.</div>
+
+    <h3 class="validation-heading">Camada a validar</h3>
+    <p>Selecione, na lista, a camada que pretende validar. Pode tratar-se de uma camada de origem
+      (<em>[Origem]</em>) ou de uma camada do projeto (<em>[Projeto]</em>). O botão
+      <img src="img/mActionRefresh.svg" class="icon" alt=""> atualiza esta lista e as restantes listas de camadas do
+      separador Validação usadas como entrada de operações nos grupos seguintes: Polígonos, Camada da CAOP e filtro dos
+      nós pendentes.</p>
+  </section>
+
+  <!--  GEOMETRIA -->
+  <section id="geom">
+    <h3 class="validation-heading">Geometria (GEOS - QGIS)</h3>
+    <p>Validação e correção de erros geométricos intrínsecos aos objetos, com o <strong>GEOS</strong>, a componente do
+      QGIS que trata a geometria dos dados geográficos (pontos, linhas e polígonos), e com o validador interno do
+      QGIS.</p>
+
+    <h3>Verificar geometrias inválidas</h3>
+    <p>Analisa as geometrias da camada a validar com dois mecanismos em simultâneo:</p>
+    <ul>
+      <li><strong>GEOS (GEOSisValidDetail)</strong> – deteta auto-interseções, auto-interseções de anel e polígonos
+        não fechados;</li>
+      <li><strong>Validador interno do QGIS</strong> – deteta nós duplicados, anéis repetidos e outras situações que o
+        GEOS considera válidas.</li>
+    </ul>
+    <p>Durante a verificação é apresentada uma barra de progresso, com o número de elementos verificados, o número de
+      inválidos encontrados e uma estimativa do tempo restante. O botão <span class="kbd">Cancelar</span> interrompe a
+      verificação: se já tiverem sido encontrados elementos inválidos, o plugin pergunta se pretende criar as camadas
+      de resultado apenas com esses elementos.</p>
+    <p>Quando há geometrias inválidas, são criadas duas camadas:</p>
+    <ul>
+      <li><span class="kbd">INVALIDAS_*</span> – cópia dos elementos inválidos com o campo
+        <em>motivo_erro</em>, que descreve o erro;</li>
+      <li><span class="kbd">ERROS_GEOM_*</span> – pontos na localização exata de cada erro, com a descrição.</li>
+    </ul>
+    <div class="note">Esta verificação equivale ao algoritmo <em>"Verificar validade"</em> do QGIS Processing com o
+      motor GEOS, complementado pela deteção de nós duplicados. Em camadas com polígonos muito grandes pode demorar.</div>
+
+    <h3>Criar camada corrigida temporária (makeValid)</h3>
+    <p>A função makeValid tenta corrigir as geometrias inválidas da Camada a corrigir. É criada uma camada temporária
+      que mantém os campos de origem e acrescenta:</p>
+    <ul>
+      <li><span class="kbd">geom_corrigida</span> – 1 se a geometria foi corrigida, 0 se já era válida;</li>
+      <li><span class="kbd">parte_num</span> – número da parte, quando é usada a opção Multipart → Singlepart.</li>
+    </ul>
+    <p>A opção <strong>Separar geometrias múltiplas (Multipart → Singlepart)</strong> decompõe as geometrias com várias
+      partes em elementos individuais, com os mesmos atributos. Não deve ser usada em camadas de exclusões
+      (<span class="kbd">excl_p</span>), onde o campo <span class="kbd">exclusao</span> tem de ser único.</p>
+    <div class="tip">Use esta ferramenta antes da importação: a camada resultante pode ser usada diretamente como
+      origem dos dados.</div>
+
+    <h3>Verificar nós pendentes (undershoots / overshoots)</h3>
+    <p>Deteta extremidades de linhas da camada a validar que não se ligam a outras linhas da mesma camada:</p>
+    <ul>
+      <li><strong>Undershoot</strong> – a linha termina antes do ponto onde devia ligar;</li>
+      <li><strong>Overshoot</strong> – a linha ultrapassa o ponto onde devia terminar.</li>
+    </ul>
+    <p>Aplica-se apenas a camadas de linhas. É criada a camada temporária
+      <span class="kbd">NOS_PENDENTES_*</span>, com um ponto em cada extremidade problemática e o campo
+      <em>motivo</em>.</p>
+    <p><strong>Polígonos (opcional)</strong> – para evitar falsos positivos, escolha nesta lista a camada de polígonos
+      onde as linhas terminam legitimamente (por exemplo, o leito dos cursos de água do tipo polígono ou o leito das
+      albufeiras). As extremidades que tocam nesses polígonos não são assinaladas. Com a opção Nenhum, todas as
+      extremidades sem ligação são assinaladas como nós pendentes. A camada selecionada em Polígonos é indicada no
+      Registo.</p>
+
+    <h3>Via Processing <span class="tag-proc">Processing</span></h3>
+    <ul>
+      <li><strong>Verificar validade</strong> – abre o algoritmo <em>"Verificar validade"</em>
+        (<code>qgis:checkvalidity</code>), para uma validação detalhada das geometrias.</li>
+      <li><strong>Corrigir geometrias com makeValid</strong> – abre o algoritmo <em>"Corrigir geometrias"</em>
+        (<code>native:fixgeometries</code>), para corrigir geometrias com a função makeValid.</li>
+      <li><strong>Corrigir undershoots/overshoots (Snap)</strong> – abre o algoritmo
+        <em>"Ajustar geometrias à camada"</em> (<code>native:snapgeometries</code>), para corrigir as extremidades das
+        linhas que não estabelecem corretamente a ligação pretendida.</li>
+    </ul>
+  </section>
+
+  <!-- REPRESENTAÇÃO -->
+  <section id="representacao">
+    <h3 class="validation-heading">Representação</h3>
+    <p>Validação e correção das relações entre objetos e com os limites administrativos.</p>
+
+    <h3><img src="img/mActionPlay.svg" class="icon" alt=""> Verificar interrupções de linhas na interseção com
+      polígonos</h3>
+    <p>Verifica se as linhas da camada a validar entram no interior de polígonos com os códigos indicados, de acordo
+      com a boa prática do Anexo III:</p>
+    <blockquote style="border-left:3px solid #0b5; padding-left:10px; color:#333; font-style:italic; margin:8px 0;">"O
+      leito do curso de água do tipo linha é interrompido antes de intersetar o leito do curso de água do tipo
+      polígono."</blockquote>
+    <p><strong>Como configurar:</strong></p>
+    <ol>
+      <li><strong>Camada a validar</strong> – selecione a camada de linhas.</li>
+      <li><strong>Polígonos</strong> – selecione a camada de polígonos a verificar.</li>
+      <li><strong>Código</strong> – campo que identifica os objetos. Por defeito, é considerado o campo
+        <span class="kbd">objeto_codigo</span>, podendo este ser alterado quando o campo tem outra designação.</li>
+      <li><strong>Código dos objetos a validar</strong> – códigos dos objetos poligonais a considerar, separados por
+        vírgulas. Por defeito, são considerados os códigos das tipologias que incluem leitos — águas de transição,
+        cursos de água, lagoas e lagos e albufeiras: <span class="kbd">18, 21, 24 e 27</span>. Podem ser acrescentados
+        outros códigos de objetos poligonais, como, por exemplo,
+        <span class="kbd">17, 19, 23, 25, 28 e 33</span>.</li>
+      <li>Clique em <span class="kbd">Verificar</span>.</li>
+    </ol>
+    <p>Quando há linhas no interior dos polígonos, é apresentada uma mensagem e criadas duas camadas temporárias:</p>
+    <ul>
+      <li><span class="kbd">LINHAS_SOBREPOEM_POL_*</span> – linhas completas com sobreposição (a laranja), agrupadas
+        por código de polígono;</li>
+      <li><span class="kbd">SOBREPOSICAO_LP_*</span> – apenas os troços das linhas dentro dos polígonos (a vermelho),
+        com marcadores nos vértices e um círculo central para facilitar a identificação.</li>
+    </ul>
+    <p>As linhas com problemas ficam selecionadas na camada original e a tabela de atributos de
+      <span class="kbd">SOBREPOSICAO_LP_*</span> abre automaticamente.</p>
+
+    <h3><img src="img/mActionPlay.svg" class="icon" alt=""> Verificar o corte no limite do município (CAOP)</h3>
+    <p>Verifica se as geometrias da camada a validar ultrapassam o limite do município definido na Carta Administrativa
+      Oficial de Portugal (CAOP), de acordo com o Anexo III:</p>
+    <blockquote style="border-left:3px solid #0b5; padding-left:10px; color:#333; font-style:italic; margin:8px 0;">
+      "Quando os objetos têm continuidade além do limite administrativo, devem ser artificialmente fechados nos limites
+      da CAOP."</blockquote>
+    <p><strong>Como configurar:</strong></p>
+    <ol>
+      <li>Adicione ao Painel de Camadas a CAOP utilizada na delimitação da REN.</li>
+      <li><strong>Camada</strong> – selecione a camada da CAOP.</li>
+      <li><strong>Campo</strong> – campo que identifica o município. Por defeito, é considerado o nome ou o código da
+        divisão administrativa do Instituto Nacional de Estatística (código DTCC), podendo este ser alterado quando o
+        campo tem outra designação, em função da versão da CAOP.</li>
+      <li><strong>Município</strong> – selecione o município.</li>
+      <li>Clique em <span class="kbd">Verificar</span>.</li>
+    </ol>
+    <p>Quando há elementos fora do limite, é apresentada uma mensagem e criadas duas camadas temporárias:</p>
+    <ul>
+      <li><span class="kbd">OBJETOS_FORA_LIMITE_*</span> – elementos completos que ultrapassam o limite (a laranja);</li>
+      <li><span class="kbd">PARTES_FORA_LIMITE_*</span> – apenas as partes fora do município (a vermelho), que devem ser
+        corrigidas.</li>
+    </ul>
+
+    <h3>Via Processing <span class="tag-proc">Processing</span></h3>
+    <ul>
+      <li><strong>Separar linhas em interseções</strong> – abre o algoritmo <em>"Dividir com linhas"</em>
+        (<code>native:splitwithlines</code>), para dividir as linhas nos pontos onde se intersectam.</li>
+    </ul>
+  </section>
+
+  <!-- CLASSIFICAÇÃO -->
+  <section id="classificacao">
+    <h3 class="validation-heading">Classificação</h3>
+    <p><strong>Campo identificador dos objetos</strong> – Selecione o campo da Camada a validar que identifica os
+      objetos. Por defeito, é considerado o campo <span class="kbd">objeto_codigo</span>, podendo este ser alterado
+      quando o campo tem outra designação.</p>
+    <p><strong>Regras da tabela</strong> – Selecione a tabela cujas regras pretende validar, de acordo com as
+      disposições da norma:</p>
+    <table>
+      <tr>
+        <th>Tabela</th>
+        <th>Campo</th>
+        <th>Regra</th>
+      </tr>
+      <tr>
+        <td>tip_p<br />tip_l<br />excl_p</td>
+        <td>objeto_codigo</td>
+        <td>Campo de preenchimento obrigatório, que deve conter os códigos dos objetos definidos no catálogo e
+          aplicáveis à tabela em validação: tip_l (códigos 21 e 22), tip_p (códigos 1 a 36 e 39) e excl_p (códigos
+          37 e 38).</td>
+      </tr>
+      <tr>
+        <td>excl_p</td>
+        <td>exclusao</td>
+        <td>Campo de preenchimento obrigatório, cujo conteúdo deve respeitar o formato definido na Norma (tipo e
+          número de ordem da exclusão) e não pode conter valores repetidos.</td>
+      </tr>
+      <tr>
+        <td>excl_p</td>
+        <td>fundamento, fim_dest</td>
+        <td>Campo de preenchimento obrigatório.</td>
+      </tr>
+    </table>
+    <p>Por defeito, a tabela é selecionada automaticamente em função das características da Camada a validar: as
+      camadas que contêm o campo <span class="kbd">exclusao</span> utilizam a tabela
+      <span class="kbd">excl_p</span>, as camadas de linhas utilizam a tabela <span class="kbd">tip_l</span> e as
+      restantes utilizam a tabela <span class="kbd">tip_p</span>.</p>
+
+    <h3>Verificar valores NULL / inválidos</h3>
+    <p>Verifica a aplicação das regras na Camada a validar.</p>
+    <p><strong>Nota:</strong> os campos <span class="kbd">fid</span>, <span class="kbd">uuid</span>,
+      <span class="kbd">dtcc</span>, <span class="kbd">area_m2</span> e <span class="kbd">comp_m</span> não são
+      verificados por serem preenchidos automaticamente pelo modelo.</p>
+    <p><strong>São produzidos os seguintes resultados:</strong></p>
+    <ul>
+      <li>os elementos com problemas ficam selecionados na camada;</li>
+      <li>é criada a tabela temporária <span class="kbd">VALORES_INVALIDOS_*</span>, com uma linha por problema
+        (<em>fid_origem</em>, <em>campo</em>, <em>valor</em> e <em>motivo</em>), cuja tabela de atributos abre
+        automaticamente;</li>
+      <li>o painel de resultados e o Registo mostram um resumo por campo.</li>
+    </ul>
+
+    <h3>Verificar polígonos adjacentes com o mesmo código de objeto</h3>
+    <p>Deteta polígonos da camada a validar que partilham uma fronteira e têm o mesmo valor no campo identificador dos
+      objetos. De acordo com o Anexo III, estes polígonos devem ser fundidos num único polígono, exceto quando a boa
+      prática impõe representações distintas (por exemplo, Restingas/Barreiras/Ilhas-Barreira, Ilhéus/Rochedos, Faixas
+      de arriba). Os polígonos detetados ficam selecionados para análise.</p>
+
+    <h3>Via Processing <span class="tag-proc">Processing</span></h3>
+    <ul>
+      <li><strong>Agregar/Fundir por código (Dissolve)</strong> – abre o algoritmo <em>"Dissolver"</em>
+        (<code>native:dissolve</code>), para fundir os polígonos adjacentes com o mesmo código de objeto.</li>
+    </ul>
+  </section>
+
+  <!-- REGISTO -->
+  <section id="registo">
+    <h2>Separador Registo</h2>
+    <p>O separador <strong>Registo</strong> (Log) apresenta todas as mensagens geradas pelo plugin, cada uma com a data
+      e a hora:</p>
+    <ul>
+      <li>resultados das validações (número de erros, camadas criadas);</li>
+      <li>avisos da importação (campos não mapeados, geometrias corrigidas, ignoradas ou mantidas, etc.);</li>
+      <li>resultado da verificação de versões;</li>
+      <li>erros e exceções, com informação técnica para diagnóstico.</li>
+    </ul>
+    <p>Algumas mensagens são de nível <em>DEBUG</em> (por exemplo, a contagem de elementos inseridos na camada
+      corrigida). Destinam-se ao diagnóstico e podem ser ignoradas na utilização normal.</p>
+    <p>Na parte inferior do separador:</p>
+    <ul>
+      <li><span class="kbd">Guardar Log</span> – exporta o Registo para um ficheiro de texto (.txt), para arquivo ou
+        relatório técnico;</li>
+      <li><span class="kbd">Limpar Log</span> – limpa o conteúdo do Registo.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Resolução de Problemas (FAQ)</h2>
+    <h3>Separador Configuração/Mapeamento</h3>
+    <ul>
+      <li><strong>Aparece "Nenhum GeoPackage com tabelas tip_p, tip_l ou excl_p foi encontrado":</strong> abra o
+        projeto <span class="kbd">REN_modelo.qgs</span> ou selecione o ficheiro com
+        <span class="kbd">Selecionar GeoPackage</span>.</li>
+      <li><strong>As camadas de origem não aparecem no Painel de Camadas:</strong> é o comportamento normal. Use o botão
+        <em>Adicionar camada ao mapa</em> na coluna Tabela de Origem.</li>
+      <li><strong>O ficheiro .mpk não carrega:</strong> verifique a instalação do GDAL e se o suporte VFS
+        (<code>/vsi7z/</code>) está ativo.</li>
+      <li><strong>Erro ao escrever no GeoPackage:</strong> confirme que o ficheiro não está a ser utilizado por outro
+        processo e que tem permissões de escrita.</li>
+      <li><strong>A janela do plugin passa para trás ao carregar dados:</strong> o plugin recupera o foco depois do
+        carregamento. Se não acontecer, clique na barra de título da janela do plugin.</li>
+    </ul>
+    <h3>Separador Validação</h3>
+    <ul>
+      <li><strong>A verificação de geometrias é lenta:</strong> os dois validadores (GEOS e interno do QGIS) são mais
+        lentos do que um só, sobretudo em polígonos muito grandes. Acompanhe a barra de progresso e use
+        <span class="kbd">Cancelar</span> se necessário.</li>
+      <li><strong>A camada corrigida tem menos elementos do que o esperado:</strong> veja no Registo a linha
+        <em>[DEBUG makeValid]</em>, que indica os elementos preparados e inseridos. Se divergirem, recarregue o plugin e
+        repita.</li>
+      <li><strong>Nós pendentes assinalados nas margens de rios ou albufeiras:</strong> escolha a camada de polígonos
+        (por exemplo, <span class="kbd">tip_p</span>) na lista <span class="kbd">Polígonos (opcional)</span> da
+        ferramenta Verificar nós pendentes.</li>
+      <li><strong>Valores assinalados como "fora do catálogo" numa camada correta:</strong> confirme a lista
+        <span class="kbd">Regras da tabela</span> (tip_p, tip_l ou excl_p).</li>
+    </ul>
+    <h3>Barra de Ferramentas</h3>
+    <ul>
+      <li><strong>"Não foi possível verificar se há novas versões":</strong> não há ligação à internet ou o repositório
+        não está disponível. O plugin continua a funcionar normalmente e a Ajuda é carregada a partir da cópia
+        local.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div><strong>Referências:</strong> DGT -
+      <a href="https://cnt.dgterritorio.gov.pt/sites/default/files/Norma_Tecnica_Producao_reproducao_Cartas_REN.pdf">Norma
+        Técnica para a produção e reprodução das cartas da REN</a>: Anexo I (Catálogo de Objetos), Anexo III (Boas
+      práticas na digitalização e classificação dos objetos) e Anexo IV (Catálogo de Simbologia).</div>
+    <div style="margin-top:6px;">Plugin desenvolvido pela DGT para QGIS 3.44 e 4.x · Python 3.</div>
+  </footer>
+</body>
+
+</html>
