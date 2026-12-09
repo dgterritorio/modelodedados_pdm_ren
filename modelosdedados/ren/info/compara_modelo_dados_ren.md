@@ -30,7 +30,7 @@ Explicação da simbologia presente nas tabelas comparativas.
 
 ---
 
-### **Tabela: CATALOGO**
+### **Tabela: catalogo**
 
 | **Campos [catalogo]** | **Relação** | **Campos anteriores [CATALOGO]** |
 |-------------------------------|:-------:|----------------------------|

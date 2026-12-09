@@ -29,18 +29,17 @@ Explicação da simbologia presente nas tabelas comparativas.
 
 ### Tabela: OBJETO_TIPO
 
-| **Campos [objeto_ponto]** | **Relação** | **Campos anteriores [OBJETO_TIPO]** |
+| **Campos [catalogo]** | **Relação** | **Campos anteriores [OBJETO_TIPO]** |
 |----------------------------------|:-------:|-------------------------------|
 | fid                              |    ≠    | ID                            |
-| codigo                           |    =    | CODIGO                        |
-| planta_o                         |    ≠    | PLANTA                        |
-| tema_o                           |    ≠    | TEMA                          |
-| subtema_o                        |    ≠    | SUBTEMA                       |
-| planta_c                         |    ≠    | PLANTA                        |
-| tema_c                           |    ≠    | TEMA                          |
-| subtema_c                        |    ≠    | SUBTEMA                       |
-| designacao                       |    =    | DESIGNACAO                    |
+| objeto_codigo                    |    =    | CODIGO                        |
+| planta                           |    ≠    | PLANTA                        |
+| tema                             |    ≠    | TEMA                          |
+| subtema                          |    ≠    | SUBTEMA                       |
+| objeto_designacao                |    ≠    | DESIGNACAO                    |
+| etiqueta                         |    =    | `NULL`                        |
 | geometria                        |    ≠    | `NULL`                        |
+| observacoes                      |    ≠    | `NULL`                        |
 
 ---
 
